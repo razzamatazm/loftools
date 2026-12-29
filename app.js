@@ -472,7 +472,7 @@ function normalizeLegacyShape(input, fallback) {
 }
 
 function normalizeActiveTab(activeTab, fallback) {
-  if (["oneToFour", "commercial", "apartment", "consumerDebt", "loi", "loanDocs"].includes(activeTab)) return activeTab;
+  if (["oneToFour", "commercial", "apartment", "consumerDebt", "loi", "loanDocs", "prelimLeases"].includes(activeTab)) return activeTab;
   return fallback;
 }
 
@@ -1215,6 +1215,9 @@ function bindTabFlows() {
     ]);
     return;
   }
+
+  // Static guide with no fields: leave the browser's own tab order alone.
+  if (state.activeTab === "prelimLeases") return;
 
   bindTabSequence([
     activeTabButton,

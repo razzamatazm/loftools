@@ -27,7 +27,7 @@ LOF standalone valuation calculator and tooling — small static site for local 
 
 ## Top-level tabs (index.html)
 
-`1-4 Unit Valuations`, `Commercial Valuations`, `Apartment Valuations`, `Consumer Debt Checker`, `Blended LOI Checker`, `Loan Doc Manual`. Each tab contains its own sub-calculators (lease comps, sale comps, apt sale, apt rent, etc.) with cap-rate rows, outlier auto-exclude, and copy buttons.
+`1-4 Unit Valuations`, `Commercial Valuations`, `Apartment Valuations`, `Consumer Debt Checker`, `Blended LOI Checker`, `Loan Doc Manual`, `Prelim Leases` (static guide, no state; the site is public, so its prelim examples use placeholder names). Each calculator tab contains its own sub-calculators (lease comps, sale comps, apt sale, apt rent, etc.) with cap-rate rows, outlier auto-exclude, and copy buttons.
 
 ## Rules
 

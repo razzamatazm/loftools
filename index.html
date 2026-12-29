@@ -37,6 +37,7 @@
               <button class="tab" type="button" data-tab="consumerDebt" aria-selected="false">Consumer Debt Checker</button>
               <button class="tab" type="button" data-tab="loi" aria-selected="false">Blended LOI Checker</button>
               <button class="tab" type="button" data-tab="loanDocs" aria-selected="false">Loan Doc Manual</button>
+              <button class="tab" type="button" data-tab="prelimLeases" aria-selected="false">Prelim Leases</button>
               <a class="tab-link" href="/install/">Browser Add-Ons</a>
             </div>
             <button class="secondary-btn reset-all-btn" type="button" id="reset-all-btn">Reset All Fields</button>
@@ -1037,6 +1038,193 @@
                 </div>
 
                 <div class="loan-docs-targets" id="loan-docs-targets"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="prelimLeases" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Prelim Leases</h2>
+              </div>
+            </div>
+
+            <div class="prelim-guide">
+              <div class="prelim-rule">
+                <h3>Any prelim item that refers to a specific lease must be subordinated, removed, or at the very least discussed.</h3>
+                <p>There is no black and white answer, so handle each one case by case. If it can't be removed easily, discuss it with the title company and Loan Committee.</p>
+              </div>
+
+              <section>
+                <h3>What to do with each type</h3>
+                <div class="prelim-table-wrap">
+                  <table class="prelim-table">
+                    <thead>
+                      <tr><th scope="col">Item on the prelim</th><th scope="col">Outcome</th><th scope="col">What to do</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                      <th scope="row">SNDA or subordination agreement from a previous lender</th>
+                      <td><span class="prelim-mark is-remove">Remove</span></td>
+                      <td>Ask title to remove it. It goes with a deed of trust that is also being removed, so this should be easy.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Memorandum of lease or other recorded document, current lease</th>
+                      <td><span class="prelim-mark is-sub">Subordinate or remove</span></td>
+                      <td>Probably needs an SNDA signed by the current tenant. Removal is sometimes possible, so review each one with title.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Any document for a lease no longer in effect</th>
+                      <td><span class="prelim-mark is-remove">Remove</span></td>
+                      <td>Ask title what they need to remove it from our prelim.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Named tenant or lease, no recorded document listed</th>
+                      <td><span class="prelim-mark is-discuss">Discuss</span></td>
+                      <td>Review a copy of the lease and discuss with Loan Committee.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Oil/gas, cell tower, or laundry machine lease</th>
+                      <td><span class="prelim-mark is-ok">Okay to remain</span></td>
+                      <td>Exception to the rule. Laundry leases are common with apartment buildings.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Generic wording: "parties in possession" or "unrecorded and subsisting leases"</th>
+                      <td><span class="prelim-mark is-ok">Okay to remain</span></td>
+                      <td>No specific lease is named, so nothing needs to be removed.</td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section>
+                <h3>Working a specific lease</h3>
+                <ol class="prelim-steps">
+                  <li>Pull the recorded document and read it. The prelim wording alone won't always tell you what it is.</li>
+                  <li>Get a copy of the actual lease if we don't already have one.</li>
+                  <li>Ask the title officer what is needed to remove or subordinate the item.</li>
+                  <li>If title says it can't be removed or subordinated, discuss it with Loan Committee.</li>
+                  <li>If we are allowing the item to remain, add a note on the prelim confirming Loan Committee approved it.</li>
+                </ol>
+              </section>
+
+              <section>
+                <h3>Examples that need action</h3>
+                <p class="hint">Names and recording details are placeholders. Prelim marks: N = not okay, SUB = subordinate, Y = okay to remain.</p>
+                <div class="prelim-examples">
+                <article class="prelim-example">
+                  <h4>Lease disclosed by an SNDA</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-remove">N</span>
+                    <div>
+                      <p>An unrecorded lease upon the terms, covenants, and conditions contained or referred to therein,</p>
+                      <dl>
+                        <dt>Lessor</dt><dd>Sample Owner LLC</dd>
+                        <dt>Lessee</dt><dd>Sample Car Wash, LLC</dd>
+                        <dt>Disclosed by</dt><dd><mark>Subordination, Nondisturbance and Attornment Agreement</mark></dd>
+                        <dt>Recorded</dt><dd>[date], Instrument No. [number]</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <p>Ask title to remove it. "Disclosed by" shows it came from an SNDA.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>Lease disclosed by a memorandum of lease</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-remove">N</span>
+                    <div>
+                      <p>An unrecorded lease with certain terms, covenants, conditions and provisions set forth therein as disclosed by the document:</p>
+                      <dl>
+                        <dt>Entitled</dt><dd><mark>Memorandum of Lease</mark></dd>
+                        <dt>Dated</dt><dd>January 1969</dd>
+                        <dt>Recorded</dt><dd>November 1970, Recording No. [number]</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <p>Get more information, then find out whether it needs to be removed or subordinated, or whether Loan Committee will allow it to remain. This one was marked N.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>Memorandum of lease naming the parties</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-sub">SUB</span>
+                    <div>
+                      <p>An unrecorded lease dated [date], executed by Sample Holdings, LLC as lessor and Sample Tenant, Inc. as lessee, as disclosed by a <mark>Memorandum of lease</mark> recorded [date] as Instrument no. [number] of Official Records.</p>
+                      <p>Defects, liens, encumbrances or other matters affecting the leasehold estate, whether or not shown by the public records.</p>
+                    </div>
+                  </div>
+                  <p>Same review as above. This one was marked SUB.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>The sneaky one: a named tenant with no recorded document</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-discuss">Discuss</span>
+                    <div>
+                      <p>Rights of <mark>Sample Industries, LLC, as tenant only</mark>, without any option to purchase or right of first refusal, under a lease to the property.</p>
+                    </div>
+                  </div>
+                  <p>It does not show up as a recorded instrument, but it does refer to a specific lease. Review a copy of the lease and discuss with Loan Committee what to do.</p>
+                </article>
+                </div>
+              </section>
+
+              <section>
+                <h3>Examples that are okay to remain</h3>
+                <div class="prelim-examples">
+                <article class="prelim-example">
+                  <h4>Oil and gas lease</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-ok">Y</span>
+                    <div>
+                      <p>Subsurface <mark>Oil and Gas Lease</mark> of that portion of said land lying more than 500 feet below the surface (without the right of surface entry), for and upon the terms, covenants and conditions contained or referred to therein,</p>
+                      <dl>
+                        <dt>Lessor</dt><dd>Sample Owner</dd>
+                        <dt>Lessee</dt><dd>Sample Oil Company</dd>
+                        <dt>Recorded</dt><dd>[date], Instrument No. [number]</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <p>Okay to remain, even though it names a specific lease.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>Cell tower lease</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-ok">Y</span>
+                    <div>
+                      <p>An unrecorded lease with certain terms, covenants, conditions and provisions set forth therein as disclosed by the document</p>
+                      <dl>
+                        <dt>Entitled</dt><dd>Memorandum of Lease</dd>
+                        <dt>Lessor</dt><dd>Sample Owner</dd>
+                        <dt>Lessee</dt><dd><mark>Sample Cellular, LLC, d/b/a Sample Wireless</mark></dd>
+                        <dt>Recorded</dt><dd>[date], Recording No. [number]</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <p>Okay to remain. It reads like any other memorandum of lease, so check whether the lessee is a wireless carrier.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>Unrecorded leases in general</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-ok">Y</span>
+                    <div>
+                      <p>Any unrecorded and subsisting leases.</p>
+                    </div>
+                  </div>
+                  <p>Okay to remain. No specific lease or tenant is named.</p>
+                </article>
+                <article class="prelim-example">
+                  <h4>Rights of parties in possession</h4>
+                  <div class="prelim-excerpt">
+                    <span class="prelim-mark is-ok">Y</span>
+                    <div>
+                      <p>Any rights of the parties in possession of a portion of, or all of, said Land, which rights are not disclosed by the public records.</p>
+                      <p>The Company will require, for review, a full and complete copy of any unrecorded agreement, contract, license and/or lease, together with all supplements, assignments and amendments thereto, before issuing any policy of title insurance without excepting this item from coverage.</p>
+                      <p>The Company reserves the right to except additional items and/or make additional requirements after reviewing said documents.</p>
+                    </div>
+                  </div>
+                  <p>Okay to remain, with or without the two "The Company" paragraphs. We do not need this one removed.</p>
+                </article>
+                </div>
               </section>
             </div>
           </section>

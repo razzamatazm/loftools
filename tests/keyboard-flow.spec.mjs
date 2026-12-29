@@ -559,3 +559,14 @@ test("partial reconveyance supports added parcels and optional APNs", async ({ p
   await page.locator("#loan-doc-parcel-0-number").fill("3");
   await expect(card).toContainText("shall be $100,000.00 for Parcel 3 (APN: 444-22-6464).");
 });
+
+test("prelim leases guide opens and stays selected after reload", async ({ page }) => {
+  await page.getByRole("button", { name: "Prelim Leases", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Prelim Leases", exact: true })).toBeVisible();
+  await expect(page.locator('[data-panel="loanDocs"]')).toBeHidden();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Browser Add-Ons" })).toBeFocused();
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Prelim Leases", exact: true })).toBeVisible();
+});
