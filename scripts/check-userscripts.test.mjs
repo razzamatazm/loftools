@@ -24,8 +24,6 @@ const INSTALL_PAGE = read("install/index.html");
 const FILES = readdirSync(new URL("userscripts/", ROOT)).filter((name) => name.endsWith(".js"));
 // Served and auto-updated like the rest, but personal, so never on the install guide.
 const PERSONAL = ["humperdink-copy-link.user.js"];
-// Served for testing, not on the install guide yet. Its card waits in userscripts/drafts/.
-const UNRELEASED = ["humperdink-file-label.user.js"];
 
 const headerValues = (source, key) => {
   const header = source.match(/\/\/ ==UserScript==([\s\S]*?)\/\/ ==\/UserScript==/);
@@ -57,7 +55,7 @@ test("no script contains the private label build", () => {
 
 test("the install guide links every shared script and nothing else", () => {
   const linked = [...INSTALL_PAGE.matchAll(/href="([^"]+\.user\.js)"/g)].map((m) => m[1]).sort();
-  const shared = FILES.filter((name) => !PERSONAL.includes(name) && !UNRELEASED.includes(name) && !BRIDGES.includes(name));
+  const shared = FILES.filter((name) => !PERSONAL.includes(name) && !BRIDGES.includes(name));
   assert.deepEqual(
     linked,
     [...shared.map((name) => `/userscripts/${name}`), ...HOT_TASK_SCRIPTS.map((name) => `${HOT_TASK}/userscripts/${name}`)].sort()

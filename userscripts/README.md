@@ -14,7 +14,7 @@ at Violentmonkey, so keep new scripts to APIs Violentmonkey supports (see https:
 | `humperdink-standard-docs.user.js` | This file. Asks local download vs create in Humperdink on first use; the saved default lives in Humperdink's localStorage under `lofStandardDocsMode`. |
 | `humperdink-loan-docs-checker.user.js` | This file. Places its button after Standard Docs when that script is installed. |
 | `humperdink-legal-highlighter.user.js` | This file. Visual only: it draws a layer over the Legal Description box and never touches the text. |
-| `humperdink-file-label.user.js` | `/Users/tylerhereford/repos/humperdink-labels`, built by its `build.py` as `humperdink-label-pc.user.js`. This copy adds the QA and beta matches and the update addresses, with its own version bump; redo those when copying a new build. Never copy `humperdink-label.user.js` here: that is the Mac build and contains a private key. Not released: served for PC testing but not on the install guide. To release it, paste `drafts/file-label-card.html` into `install/index.html` above the Comp Batching Tool card, delete the draft, and take the script out of `UNRELEASED` in `scripts/check-userscripts.test.mjs`. |
+| `humperdink-file-label.user.js` | `/Users/tylerhereford/repos/humperdink-labels`, built by its `build.py` as `humperdink-label-pc.user.js`. This copy adds the QA and beta matches and the update addresses, with its own version bump; redo those when copying a new build. Never copy `humperdink-label.user.js` here: that is the Mac build and contains a private key. On the install guide as a beta until it has been tested on PCs. |
 | `humperdink-copy-link.user.js` | This file. Personal script, not for teammates: keep it off the install guide. |
 
 ## Rules
@@ -30,4 +30,4 @@ at Violentmonkey, so keep new scripts to APIs Violentmonkey supports (see https:
 node --test scripts/check-userscripts.test.mjs
 ```
 
-Checks each script's update addresses against where it's served, that there's exactly one `@version`, and that the install guide links every script except the personal and unreleased ones, and nothing else.
+Checks each script's update addresses against where it's served, that there's exactly one `@version`, and that the install guide links every script except the personal ones, and nothing else.
