@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Humperdink Legal Description Highlighter
 // @namespace    loneoakfund.humperdink
-// @version      1.1.0
+// @version      1.2.0
 // @description  Tints likely paragraph-start words in the Legal Description box. Visual only: never changes the text, the saved value, or the loan docs.
 // @match        https://humperdink.loneoakfund.com/*
 // @match        https://loneo-qa-lmsapp.6technology.com/*
@@ -18,7 +18,9 @@
   // ---- Settings -----------------------------------------------------------
   // Whole words only, any capitalization. Each entry is a regex fragment.
   const WORDS = [
-    'Parcel', 'Excepting', 'Except', 'Beginning', 'Also',
+    // Takes in the number too: "Parcel 1:", "Parcel No. 2", "Parcel 3A".
+    'Parcel(?:[ \\t]+(?:No\\.?[ \\t]*)?\\d+(?:-?[A-Z])?(?!\\w):?)?',
+    'Excepting', 'Except', 'Beginning', 'Also',
     'Together[ \\t]+with', 'Commencing', 'Reserving', 'APN', "Assessor['\u2019]?s[ \\t]+Parcel"
   ];
   // Word is in the middle of a paragraph: may need a break before it.
@@ -32,7 +34,7 @@
 
   const any = '(?:' + WORDS.join('|') + ')';
   // Neighboring words ("ALSO EXCEPT", "EXCEPTING AND RESERVING") count as one highlight.
-  const FINDER = new RegExp('\\b' + any + '(?:[ \\t]+(?:and[ \\t]+)?' + any + ')*\\b', 'gi');
+  const FINDER = new RegExp('\\b' + any + '(?:[ \\t]+(?:and[ \\t]+)?' + any + ')*(?!\\w)', 'gi');
 
   const COPIED_STYLES = [
     'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch',
