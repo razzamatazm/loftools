@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Humperdink: print file label (print dialog)
 // @namespace    local.humperdink-labels
-// @version      1.3.1
+// @version      1.4.0
 // @description  Prints the file name and city or county using the print dialog
 // @match        https://humperdink.loneoakfund.com/Loans/Details/*
 // @match        https://loneo-qa-lmsapp.6technology.com/Loans/Details/*
@@ -15,7 +15,7 @@
 (() => {
   'use strict';
   // Lays the label out on a 17 x 87 mm page (DK-1203) and opens the browser's print dialog.
-  const printDialog = (top, bottom) => new Promise((resolve, reject) => {
+  const printDialog = label => new Promise((resolve, reject) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('aria-hidden', 'true');
     frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:87mm;height:17mm;border:0';
@@ -24,19 +24,18 @@
       html, body { margin: 0; padding: 0; background: #fff }
       body { width: 87mm; height: 16.5mm; overflow: hidden; display: flex; flex-direction: column;
              align-items: center; justify-content: center; color: #000;
-             font: 12pt/14.2pt "Times New Roman", Times, serif; white-space: nowrap }
-      #top { font-weight: bold }
+             font: 12pt "Times New Roman", Times, serif; white-space: nowrap }
+      #top { font-weight: bold; text-align: center; white-space: pre }
     </style></head><body><div id="top"></div><div id="bottom"></div></body></html>`;
     frame.onload = () => {
       try {
         const win = frame.contentWindow, doc = frame.contentDocument;
-        const max = 80 / 25.4 * 96; // printable width in CSS pixels
-        for (const [id, text] of [['top', top], ['bottom', bottom]]) {
+        const rows = [['top', label.lines.join('\n').toUpperCase(), label.namePt], ['bottom', label.city, label.cityPt]];
+        for (const [id, text, pt] of rows) {
           const el = doc.getElementById(id);
           el.textContent = text;
-          let pt = 12;
-          while (el.getBoundingClientRect().width > max && pt > 7) el.style.fontSize = `${pt -= 0.5}pt`;
-          if (el.getBoundingClientRect().width > max) throw new Error('the text is too long for the label');
+          el.style.fontSize = `${pt}pt`;
+          el.style.lineHeight = `${label.leading}pt`;
         }
         win.addEventListener('afterprint', () => { setTimeout(() => frame.remove(), 1000); resolve(); }, { once: true });
         win.focus();
@@ -46,7 +45,34 @@
     document.body.append(frame);
   });
   // The browser doesn't say whether they printed or cancelled, so there's no message.
-  const send = (name, city) => printDialog(name.toUpperCase(), city).then(() => '');
+  const send = label => printDialog(label).then(() => '');
+  // Label text prints at 12 pt. A file name too wide for one line wraps to two at full size,
+  // or breaks where the user pressed Enter. Text only shrinks if it still doesn't fit.
+  const WIDE = 227; // printable width in points
+  const pen = document.createElement('canvas').getContext('2d');
+  const widthAt12 = (text, bold) => {
+    pen.font = `${bold ? 'bold ' : ''}100px "Times New Roman", Times, serif`;
+    return pen.measureText(text).width * 0.12;
+  };
+  const nameWidth = text => widthAt12(text.toUpperCase(), true);
+  // 12, or the half point that fits, or 0 when that would be under 7.
+  const sizeFor = width => {
+    const pt = width <= WIDE ? 12 : Math.floor(WIDE / width * 24) / 2;
+    return pt < 7 ? 0 : pt;
+  };
+  const wrap = name => {
+    const words = name.split(' ');
+    if (name.includes('\n') || nameWidth(name) <= WIDE || words.length < 2) return name.split('\n');
+    const widest = lines => Math.max(...lines.map(nameWidth));
+    return words.slice(1).map((w, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])
+      .reduce((best, lines) => widest(lines) < widest(best) ? lines : best);
+  };
+  const layout = (name, city) => {
+    const lines = wrap(name);
+    return { lines, city, leading: lines.length > 1 ? 12.5 : 14.2,
+      namePt: sizeFor(Math.max(...lines.map(nameWidth))), cityPt: sizeFor(widthAt12(city, false)) };
+  };
+
   const fileName = title => title.replace(/\s+-\s+Details\s*$/, '').trim();
 
   // "1670 Electric Avenue,  <br/>Venice,  CA 90291, Los Angeles" -> { city, state, county }
@@ -116,22 +142,25 @@
       dialog::backdrop { background: rgba(0,0,0,.45) }
       h2 { margin: 0 0 14px; font-size: 18px }
       label { display: block; margin-bottom: 12px; font-weight: 600 }
-      input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: 400;
+      input, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: 400;
               color: #222; background: #fff; border: 1px solid #8a8a8a; border-radius: 6px }
+      textarea { resize: none }
+      small { display: block; margin-top: 4px; font-weight: 400; color: #555 }
       #preview { width: 420px; max-width: 100%; height: 82px; box-sizing: border-box; margin: 4px auto 0; border: 1px solid #bbb;
                  border-radius: 4px; background: #fff; color: #000; display: flex; flex-direction: column; align-items: center;
                  justify-content: center; overflow: hidden; white-space: nowrap; font: 20.4px/24px "Times New Roman", Times, serif }
-      #p1 { font-weight: 700 }
+      #p1 { font-weight: 700; text-align: center; white-space: pre }
       #msg { min-height: 20px; margin: 8px 0; color: #b3261e }
       footer { display: flex; justify-content: flex-end; gap: 10px }
       button { padding: 8px 18px; font: inherit; font-weight: 600; border-radius: 6px; border: 1px solid #8a8a8a; background: #fff; color: #222; cursor: pointer }
       #go { background: #1f4e79; border-color: #1f4e79; color: #fff }
       #go:disabled { opacity: .45; cursor: default }
-      input:focus-visible, button:focus-visible { outline: 3px solid #7fb2e5; outline-offset: 1px }
+      input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #7fb2e5; outline-offset: 1px }
     </style>
     <dialog aria-labelledby="h"><form method="dialog">
       <h2 id="h">Print file label</h2>
-      <label>File name<input id="name" maxlength="120" autocomplete="off" spellcheck="false"></label>
+      <label>File name<textarea id="name" rows="2" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
+        <small id="hint">Long names go to two lines. Press Enter to choose where the second line starts.</small></label>
       <label>City or county<input id="city" maxlength="120" autocomplete="off" spellcheck="false"></label>
       <div id="preview" aria-hidden="true"><div id="p1"></div><div id="p2"></div></div>
       <div id="msg" role="alert"></div>
@@ -140,18 +169,24 @@
   const $ = id => root.getElementById(id);
   const dialog = root.querySelector('dialog');
   const tidy = v => v.replace(/\s+/g, ' ').trim();
-
-  // Mirrors the printed layout: 12 pt, shrinking to 7 pt at the narrowest. Returns false if it can't fit.
-  const fit = (el, text) => {
-    el.textContent = text;
-    let pt = 12;
-    const wide = () => { el.style.fontSize = `${pt * 1.7}px`; return el.getBoundingClientRect().width > 386; };
-    while (wide()) { if (pt <= 7) return false; pt -= 0.5; }
-    return true;
+  // Keeps the first line break; the label has room for two lines of file name.
+  const tidyName = v => {
+    const [first = '', ...rest] = v.split('\n').map(tidy).filter(Boolean);
+    return rest.length ? `${first}\n${rest.join(' ')}` : first;
   };
+
+  // Mirrors the printed layout at 1.7 px per point.
   const refresh = () => {
-    const name = tidy($('name').value), city = tidy($('city').value);
-    const fits = [fit($('p1'), name.toUpperCase()), fit($('p2'), city)].every(Boolean);
+    const name = tidyName($('name').value), city = tidy($('city').value);
+    const label = layout(name, city);
+    const draw = (id, text, pt) => {
+      $(id).textContent = text;
+      $(id).style.fontSize = `${(pt || 7) * 1.7}px`;
+      $(id).style.lineHeight = `${label.leading * 1.7}px`;
+    };
+    draw('p1', label.lines.join('\n').toUpperCase(), label.namePt);
+    draw('p2', city, label.cityPt);
+    const fits = label.namePt && label.cityPt;
     $('go').disabled = !name || !city || !fits;
     $('msg').textContent = fits ? '' : 'Too long for the label. Shorten it to print.';
   };
@@ -165,6 +200,11 @@
   };
 
   for (const id of ['name', 'city']) $(id).addEventListener('input', refresh);
+  // One break is all that fits, so a second Enter does nothing.
+  $('name').addEventListener('keydown', ev => {
+    const box = ev.target, kept = box.value.slice(0, box.selectionStart) + box.value.slice(box.selectionEnd);
+    if (ev.key === 'Enter' && kept.includes('\n')) ev.preventDefault();
+  });
   $('cancel').addEventListener('click', () => dialog.close());
   // Keep typing in the pop-up away from Humperdink's own keyboard and click handlers.
   for (const t of ['keydown', 'keypress', 'keyup', 'click', 'mousedown']) host.addEventListener(t, ev => ev.stopPropagation());
@@ -174,12 +214,12 @@
     ev.preventDefault();
     if (busy || $('go').disabled) return;
     busy = true;
-    const name = tidy($('name').value), city = tidy($('city').value);
+    const name = tidyName($('name').value), city = tidy($('city').value);
     dialog.close();
     clearTimeout(timer);
     show('fa-spinner fa-spin', '', 'Printing…');
     try {
-      const text = await send(name, city);
+      const text = await send(layout(name, city));
       text ? done(text, true) : idle();
     } catch (e) {
       idle();
