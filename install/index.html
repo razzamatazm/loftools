@@ -758,15 +758,28 @@
         <div class="card">
           <div class="card-row">
             <div>
-              <h3>Print File Label (beta)</h3>
-              <p>Adds a tag button to a loan's toolbar that prints a file label with the file name and the city or county. You need a Brother QL-500 label printer set up on your computer. This one is new and hasn't been tested much on PCs yet.</p>
+              <h3>Print File Label</h3>
+              <p>Adds a tag button to a loan's toolbar that prints a file label with the file name and the city or county. You need a Brother QL-500 label printer set up on your computer.</p>
             </div>
             <a class="button" href="/userscripts/humperdink-file-label.user.js">Install</a>
           </div>
           <details class="howto" id="use-file-label">
             <summary>How to use</summary>
             <div class="howto-body">
-              <p>Load the QL-500 with DK-1203 file folder labels (17 x 87 mm) first.</p>
+              <h4>Set up the printer (once)</h4>
+              <ol>
+                <li>Load the QL-500 with DK-1203 file folder labels.</li>
+                <li>
+                  In Windows, open <span class="ui">Printers &amp; scanners</span>, choose the QL-500 and open its
+                  <span class="ui">Printing preferences</span>.
+                </li>
+                <li>
+                  Change the label size to <span class="ui">2/3" x 3-7/16"</span> and click
+                  <span class="ui">OK</span>. If you skip this, the printer's green light flashes and nothing prints.
+                </li>
+              </ol>
+
+              <h4>Print a label</h4>
               <ol>
                 <li>Open a loan's Details page in Humperdink and click the tag icon in the toolbar, to the right of Duplicate.</li>
                 <li>
@@ -778,7 +791,7 @@
                   Your browser's print window opens. The first time, set these:
                   <ul>
                     <li><span class="ui">Destination</span>: the QL-500</li>
-                    <li><span class="ui">Paper size</span>, under More settings: 17 x 87 mm</li>
+                    <li><span class="ui">Paper size</span>, under More settings: 2/3" x 3-7/16", if it's shown</li>
                     <li><span class="ui">Margins</span>: None or Default</li>
                     <li><span class="ui">Scale</span>: 100 or Default</li>
                     <li><span class="ui">Headers and footers</span>: off, if it's shown</li>
@@ -787,18 +800,14 @@
                 <li>Make sure the preview shows one tall, narrow page with the whole label running down it sideways, then click <span class="ui">Print</span>.</li>
               </ol>
               <p>
-                If 17 x 87 mm isn't in the paper size list, set it in Windows under the QL-500's Printing
-                preferences, then try again.
-              </p>
-              <p>
                 The city or county fills in from the loan's properties. One city prints like Venice, CA. Different
                 cities in one county print like Los Angeles County. Several counties print like San Diego and Los
                 Angeles Counties.
               </p>
-              <div class="note note-warn">
-                <strong>Still being tested.</strong> Print one label and check it before you do a batch. If it
-                comes out cut off or blank, or nothing prints, send Tyler a photo of the label and a screenshot of the
-                print window.
+              <div class="note">
+                <strong>Green light flashing and no label?</strong> Check the label size in Printing preferences, and
+                that the roll is DK-1203 with the cover closed. Cancel anything waiting in the printer's queue, turn
+                the printer off and on, and try again. Still stuck? Send Tyler a screenshot of the print window.
               </div>
             </div>
           </details>
