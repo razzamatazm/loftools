@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Humperdink: print file label (print dialog)
 // @namespace    local.humperdink-labels
-// @version      1.4.0
+// @version      1.4.1
 // @description  Prints the file name and city or county using the print dialog
 // @match        https://humperdink.loneoakfund.com/Loans/Details/*
 // @match        https://loneo-qa-lmsapp.6technology.com/Loans/Details/*
@@ -15,14 +15,15 @@
 (() => {
   'use strict';
   // Lays the label out on a 17 x 87 mm page (DK-1203) and opens the browser's print dialog.
+  // The page is upright like the driver's own size, with the text turned to run down its length.
   const printDialog = label => new Promise((resolve, reject) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('aria-hidden', 'true');
-    frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:87mm;height:17mm;border:0';
+    frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:17mm;height:87mm;border:0';
     frame.srcdoc = `<!DOCTYPE html><html><head><title>File label</title><style>
-      @page { size: 87mm 17mm; margin: 0 }
+      @page { size: 17mm 87mm; margin: 0 }
       html, body { margin: 0; padding: 0; background: #fff }
-      body { width: 87mm; height: 16.5mm; overflow: hidden; display: flex; flex-direction: column;
+      body { width: 17mm; height: 86.5mm; writing-mode: vertical-rl; text-orientation: sideways; overflow: hidden; display: flex; flex-direction: column;
              align-items: center; justify-content: center; color: #000;
              font: 12pt "Times New Roman", Times, serif; white-space: nowrap }
       #top { font-weight: bold; text-align: center; white-space: pre }
