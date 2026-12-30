@@ -1,0 +1,47 @@
+        <div class="card">
+          <div class="card-row">
+            <div>
+              <h3>Print File Label (beta)</h3>
+              <p>Adds a tag button to a loan's toolbar that prints a file label with the file name and the city or county. You need a Brother QL-500 label printer set up on your computer. This one is new and hasn't been tested much on PCs yet.</p>
+            </div>
+            <a class="button" href="/userscripts/humperdink-file-label.user.js">Install</a>
+          </div>
+          <details class="howto" id="use-file-label">
+            <summary>How to use</summary>
+            <div class="howto-body">
+              <p>Load the QL-500 with DK-1203 file folder labels (17 x 87 mm) first.</p>
+              <ol>
+                <li>Open a loan's Details page in Humperdink and click the tag icon in the toolbar, to the right of Duplicate.</li>
+                <li>
+                  Check the two lines in the window that opens, and edit them if needed. Then click
+                  <span class="ui">Print</span>.
+                </li>
+                <li>
+                  Your browser's print window opens. The first time, set these:
+                  <ul>
+                    <li><span class="ui">Destination</span>: the QL-500</li>
+                    <li><span class="ui">Paper size</span>, under More settings: 17 x 87 mm</li>
+                    <li><span class="ui">Margins</span>: None or Default</li>
+                    <li><span class="ui">Scale</span>: 100 or Default</li>
+                    <li><span class="ui">Headers and footers</span>: off, if it's shown</li>
+                  </ul>
+                </li>
+                <li>Make sure the preview shows one page with both lines on it, then click <span class="ui">Print</span>.</li>
+              </ol>
+              <p>
+                If 17 x 87 mm isn't in the paper size list, set it in Windows under the QL-500's Printing
+                preferences, then try again.
+              </p>
+              <p>
+                The second line fills in from the loan's properties. One city prints like Venice, CA. Different
+                cities in one county print like Los Angeles County. Several counties print like San Diego and Los
+                Angeles Counties.
+              </p>
+              <div class="note note-warn">
+                <strong>Still being tested.</strong> Print one label and check it before you do a batch. If it
+                comes out sideways, cut off or blank, send Tyler a photo of the label and a screenshot of the
+                print window.
+              </div>
+            </div>
+          </details>
+        </div>

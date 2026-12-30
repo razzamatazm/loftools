@@ -718,6 +718,46 @@
         <div class="card">
           <div class="card-row">
             <div>
+              <h3>Legal Description Highlighter</h3>
+              <p>Highlights the words that usually start a new paragraph in Humperdink's Legal Description box, so missing paragraph breaks are easy to spot. It never changes the text.</p>
+            </div>
+            <a class="button" href="/userscripts/humperdink-legal-highlighter.user.js">Install</a>
+          </div>
+          <details class="howto" id="use-legal-highlighter">
+            <summary>How to use</summary>
+            <div class="howto-body">
+              <ol>
+                <li>
+                  Open the Legal Description box in Humperdink and paste or type the legal as usual. These
+                  words are highlighted wherever they appear: Parcel, Excepting, Except, Beginning, Also, Together
+                  with, Commencing, Reserving, APN and Assessor's Parcel.
+                </li>
+                <li>
+                  Look at each <strong>yellow</strong> word. It's in the middle of a paragraph, so it may need a
+                  break before it. If it does, put a blank line above it.
+                </li>
+                <li><strong>Green</strong> words already start their own paragraph. Nothing to do there.</li>
+              </ol>
+              <figure class="shot">
+                <img src="screenshots/legal-highlighter.png" alt="The Legal Description box with Beginning highlighted in yellow, and Except and Also Except in green" loading="lazy" onerror="this.closest('figure').hidden = true" />
+                <figcaption>Beginning is yellow because it's in the middle of a paragraph. Except and Also Except are green because they already start their own.</figcaption>
+              </figure>
+              <p>
+                Yellow doesn't mean wrong. These words also turn up in the middle of ordinary sentences, so check
+                the breaks against the legal description you're copying from.
+              </p>
+              <p>The highlights only show on your screen. They aren't saved, and they don't appear in the loan docs.</p>
+              <div class="note">
+                <strong>Know another word that should be highlighted?</strong> Tell Tyler and it can be added for
+                everyone.
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-row">
+            <div>
               <h3>Comp Batching Tool for Redfin and Zillow</h3>
               <p>Puts a sale summary under the address on a Redfin or Zillow home, and collects comps into a set you can copy into Excel or print. Comps from both sites go into the same set, so you can mix them.</p>
             </div>
